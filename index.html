@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nova Auralis — Automatización Inteligente para Empresas</title>
+    <meta name="description"
+        content="Nova Auralis automatiza tu empresa con agentes de inteligencia artificial que atienden clientes, agendan reuniones y cierran ventas 24/7. Chatbots empresariales, automatización de ventas y agentes IA." />
+    <meta name="keywords"
+        content="automatización empresarial, chatbots para empresas, agentes IA, automatización de ventas, inteligencia artificial empresas, WhatsApp robot, secretaria inteligente" />
+    <meta property="og:title" content="Nova Auralis — Automatización Inteligente para Empresas" />
+    <meta property="og:description"
+        content="Agentes inteligentes que trabajan 24/7. Más reuniones, menos carga operativa." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <!-- n8n Chat Widget -->
+    <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+    <style>
+        /* Override n8n chat to match Nova Auralis brand */
+        :root {
+            --chat--color-primary: #6366f1;
+            --chat--color-primary-shade-50: #4f46e5;
+            --chat--color-primary-shade-100: #4338ca;
+            --chat--color-secondary: #a855f7;
+            --chat--color-secondary-shade-50: #9333ea;
+            --chat--color-white: #f1f5f9;
+            --chat--color-light: #1e293b;
+            --chat--color-light-shade-50: #0f172a;
+            --chat--color-light-shade-100: #060e1f;
+            --chat--color-medium: #94a3b8;
+            --chat--color-dark: #f1f5f9;
+            --chat--color-disabled: #475569;
+            --chat--color-typing: #6366f1;
+            --chat--border-radius: 16px;
+            --chat--window--width: 380px;
+            --chat--window--height: 560px;
+            --chat--header--background: linear-gradient(135deg, #6366f1, #a855f7);
+            --chat--header--color: #fff;
+            --chat--header--border-bottom: none;
+            --chat--message--bot--background: #1e2d3d;
+            --chat--message--bot--color: #f1f5f9;
+            --chat--message--user--background: linear-gradient(135deg, #6366f1, #a855f7);
+            --chat--message--user--color: #fff;
+            --chat--input--background: #0f172a;
+            --chat--input--border-color: rgba(99, 102, 241, 0.3);
+            --chat--input--color: #f1f5f9;
+            --chat--input--text-color: #f1f5f9;
+            --chat--input--placeholder--color: #475569;
+            --chat--textarea--height: 50px;
+            --chat--toggle--background: linear-gradient(135deg, #6366f1, #a855f7);
+            --chat--toggle--hover--background: #4f46e5;
+            --chat--toggle--active--background: #4338ca;
+            --chat--toggle--color: #fff;
+            --chat--toggle--size: 60px;
+        }
+
+        /* Direct high-specificity overrides for n8n chat input text visibility */
+        #n8n-chat .chat-input textarea,
+        #n8n-chat .chat-input input,
+        .n8n-chat .chat-input textarea,
+        .n8n-chat .chat-input input,
+        [class*="chat"] textarea,
+        [class*="chat-input"] textarea,
+        [class*="chat-input"] input {
+            color: #f1f5f9 !important;
+            background-color: #0f172a !important;
+            caret-color: #6366f1 !important;
+        }
+
+        [class*="chat"] textarea::placeholder,
+        [class*="chat-input"] textarea::placeholder,
+        [class*="chat-input"] input::placeholder {
+            color: #475569 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- Mouse light effect -->
+    <div class="mouse-light" id="mouseLight"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">⬡</span>
+                <span>Nova <span class="accent">Auralis</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#problema" class="nav-link">Problema</a></li>
+                <li><a href="#solucion" class="nav-link">Solución</a></li>
+                <li><a href="#como-funciona" class="nav-link">Cómo Funciona</a></li>
+                <li><a href="#demo" class="nav-link">Demo</a></li>
+                <li><a href="#planes" class="nav-link">Planes</a></li>
+            </ul>
+            <a href="#cta-final" class="btn btn-nav">Agendar Reunión</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#problema">Problema</a>
+            <a href="#solucion">Solución</a>
+            <a href="#como-funciona">Cómo Funciona</a>
+            <a href="#demo">Demo</a>
+            <a href="#planes">Planes</a>
+            <a href="#cta-final" class="btn btn-primary">Agendar Reunión</a>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-grid"></div>
+        <div class="hero-orb orb-1"></div>
+        <div class="hero-orb orb-2"></div>
+        <div class="hero-orb orb-3"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge reveal">
+                <span class="badge-dot"></span>
+                <span>Tecnología IA de próxima generación</span>
+            </div>
+            <h1 class="hero-title reveal reveal-delay-1">
+                Automatizamos tu empresa<br />
+                <span class="gradient-text">mientras tú creces.</span>
+            </h1>
+            <p class="hero-subtitle reveal reveal-delay-2">
+                Creamos agentes inteligentes que atienden clientes, agendan reuniones,<br class="br-desktop" />
+                cierran ventas y trabajan <strong>24/7 sin descanso.</strong>
+            </p>
+            <div class="hero-actions reveal reveal-delay-3">
+                <a href="#cta-final" class="btn btn-primary btn-glow" id="heroMainCta">
+                    <span>Quiero automatizar mi negocio</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+                <a href="#como-funciona" class="btn btn-ghost">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5 3 19 12 5 21 5 3" />
+                    </svg>
+                    <span>Ver cómo funciona</span>
+                </a>
+            </div>
+
+            <!-- Flow Diagram -->
+            <div class="hero-flow reveal reveal-delay-4">
+                <div class="flow-diagram">
+                    <div class="flow-node flow-node-client">
+                        <div class="node-icon">👤</div>
+                        <div class="node-label">Cliente</div>
+                    </div>
+                    <div class="flow-line flow-line-1">
+                        <div class="flow-particles"></div>
+                        <svg class="flow-arrow" viewBox="0 0 80 20">
+                            <path d="M0 10 Q40 0 80 10" stroke="url(#g1)" stroke-width="1.5" fill="none"
+                                stroke-dasharray="4 2" />
+                            <defs>
+                                <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#6366f1" />
+                                    <stop offset="100%" stop-color="#a855f7" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="flow-node flow-node-ai">
+                        <div class="node-icon ai-pulse">⬡</div>
+                        <div class="node-label">Agente IA</div>
+                    </div>
+                    <div class="flow-outputs">
+                        <div class="flow-line-branch branch-1">
+                            <div class="flow-node flow-node-small">
+                                <div class="node-icon">📅</div>
+                                <div class="node-label">Agenda</div>
+                            </div>
+                        </div>
+                        <div class="flow-line-branch branch-2">
+                            <div class="flow-node flow-node-small">
+                                <div class="node-icon">📧</div>
+                                <div class="node-label">Email</div>
+                            </div>
+                        </div>
+                        <div class="flow-line-branch branch-3">
+                            <div class="flow-node flow-node-small">
+                                <div class="node-icon">💬</div>
+                                <div class="node-label">WhatsApp</div>
+                            </div>
+                        </div>
+                        <div class="flow-line-branch branch-4">
+                            <div class="flow-node flow-node-small">
+                                <div class="node-icon">💰</div>
+                                <div class="node-label">Venta</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROBLEMA ===== -->
+    <section class="section problema" id="problema">
+        <div class="section-fade-top"></div>
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">El Problema</span>
+                <h2 class="section-title">Tu negocio está perdiendo dinero<br /><span class="gradient-text">en este
+                        momento.</span></h2>
+                <p class="section-subtitle">Cada minuto sin respuesta es una venta que se va con tu competencia.</p>
+            </div>
+
+            <div class="problema-grid">
+                <div class="problema-card reveal" data-delay="0">
+                    <div class="problema-icon">⏰</div>
+                    <h3>Respondes tarde</h3>
+                    <p>Pierdes ventas porque no puedes atender consultas fuera de horario. El cliente ya se fue con
+                        quien respondió primero.</p>
+                    <div class="problema-bar">
+                        <div class="problema-bar-fill" data-width="78"></div>
+                        <span>78% de leads perdidos por respuesta tardía</span>
+                    </div>
+                </div>
+                <div class="problema-card reveal" data-delay="100">
+                    <div class="problema-icon">😓</div>
+                    <h3>Equipo agotado</h3>
+                    <p>Tu equipo pierde horas respondiendo las mismas preguntas, coordinando citas y haciendo
+                        seguimientos manuales.</p>
+                    <div class="problema-bar">
+                        <div class="problema-bar-fill" data-width="65"></div>
+                        <span>65% del tiempo en tareas repetitivas</span>
+                    </div>
+                </div>
+                <div class="problema-card reveal" data-delay="200">
+                    <div class="problema-icon">🙈</div>
+                    <h3>Sin seguimiento</h3>
+                    <p>Los prospectos calientes se enfrían. Sin un sistema automático, el 90% nunca recibe seguimiento
+                        oportuno.</p>
+                    <div class="problema-bar">
+                        <div class="problema-bar-fill" data-width="90"></div>
+                        <span>90% sin seguimiento efectivo</span>
+                    </div>
+                </div>
+                <div class="problema-card reveal" data-delay="300">
+                    <div class="problema-icon">📉</div>
+                    <h3>Sin sistema comercial</h3>
+                    <p>Dependes de personas para todo. No hay proceso, no hay escala. Tu negocio no puede crecer sin
+                        automatización.</p>
+                    <div class="problema-bar">
+                        <div class="problema-bar-fill" data-width="85"></div>
+                        <span>85% de los negocios sin embudo automatizado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="section-fade-bottom"></div>
+    </section>
+
+    <!-- ===== SOLUCIÓN ===== -->
+    <section class="section solucion" id="solucion">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">La Solución</span>
+                <h2 class="section-title">Tu nuevo <span class="gradient-text">equipo digital.</span></h2>
+                <p class="section-subtitle">Agentes de inteligencia artificial entrenados para tu negocio, disponibles
+                    24/7, sin vacaciones ni errores humanos.</p>
+            </div>
+
+            <div class="solucion-grid">
+                <div class="sol-card reveal" data-delay="0">
+                    <div class="sol-card-glow"></div>
+                    <div class="sol-icon">🤖</div>
+                    <h3>Agente Comercial IA</h3>
+                    <p>Responde consultas, califica prospectos y guía a cada cliente por el embudo de ventas
+                        automáticamente.</p>
+                    <div class="sol-tags">
+                        <span>Ventas 24/7</span>
+                        <span>Calificación</span>
+                        <span>Cierre asistido</span>
+                    </div>
+                </div>
+                <div class="sol-card reveal" data-delay="100">
+                    <div class="sol-card-glow"></div>
+                    <div class="sol-icon">👩‍💼</div>
+                    <h3>Secretaria Inteligente</h3>
+                    <p>Gestiona tu agenda, filtra llamadas, responde preguntas frecuentes y coordina reuniones sin
+                        intervención humana.</p>
+                    <div class="sol-tags">
+                        <span>Agenda</span>
+                        <span>Filtrado</span>
+                        <span>Coordinación</span>
+                    </div>
+                </div>
+                <div class="sol-card reveal" data-delay="200">
+                    <div class="sol-card-glow"></div>
+                    <div class="sol-icon">🔄</div>
+                    <h3>Seguimiento Automático</h3>
+                    <p>Secuencias inteligentes de seguimiento por WhatsApp y email que nutren el prospecto hasta que
+                        esté listo para comprar.</p>
+                    <div class="sol-tags">
+                        <span>Nurturing</span>
+                        <span>Reactivación</span>
+                        <span>Conversión</span>
+                    </div>
+                </div>
+                <div class="sol-card reveal" data-delay="300">
+                    <div class="sol-card-glow"></div>
+                    <div class="sol-icon">📅</div>
+                    <h3>Agenda con Google Meet</h3>
+                    <p>El agente accede a tu calendario, propone horarios disponibles y agenda reuniones con
+                        confirmación automática.</p>
+                    <div class="sol-tags">
+                        <span>Google Calendar</span>
+                        <span>Meet</span>
+                        <span>Recordatorios</span>
+                    </div>
+                </div>
+                <div class="sol-card reveal sol-card-wide" data-delay="400">
+                    <div class="sol-card-glow"></div>
+                    <div class="sol-icon">💬</div>
+                    <h3>Integración WhatsApp + Email</h3>
+                    <p>Tu agente opera en los canales donde están tus clientes. WhatsApp Business API, email y más, todo
+                        unificado en un sistema que nunca duerme.</p>
+                    <div class="sol-tags">
+                        <span>WhatsApp API</span>
+                        <span>Email</span>
+                        <span>CRM</span>
+                        <span>Omnicanal</span>
+                    </div>
+                    <div class="sol-card-visual">
+                        <div class="data-stream">
+                            <div class="stream-line"></div>
+                            <div class="stream-line"></div>
+                            <div class="stream-line"></div>
+                            <div class="stream-dot"></div>
+                            <div class="stream-dot"></div>
+                            <div class="stream-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CÓMO FUNCIONA ===== -->
+    <section class="section como-funciona" id="como-funciona">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">El Proceso</span>
+                <h2 class="section-title">Cómo funciona<br /><span class="gradient-text">en 3 pasos.</span></h2>
+                <p class="section-subtitle">Simple para ti. Poderoso para tus resultados.</p>
+            </div>
+
+            <div class="steps-container">
+                <div class="steps-flow-line">
+                    <div class="steps-flow-progress"></div>
+                </div>
+                <div class="step reveal" data-delay="0">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <div class="step-icon-wrap">
+                            <div class="step-icon">🎯</div>
+                            <div class="step-icon-ring"></div>
+                        </div>
+                        <h3>Captura automáticamente</h3>
+                        <p>Tu agente IA está activo en WhatsApp, web y email. Cuando un cliente escribe, recibe
+                            respuesta inmediata, personalizada y calificada, sin que tu equipo haga nada.</p>
+                        <ul class="step-list">
+                            <li>Respuesta en menos de 30 segundos</li>
+                            <li>Calificación automática de interés</li>
+                            <li>Captura de datos del prospecto</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="step reveal" data-delay="150">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <div class="step-icon-wrap">
+                            <div class="step-icon">📊</div>
+                            <div class="step-icon-ring"></div>
+                        </div>
+                        <h3>Califica y agenda</h3>
+                        <p>El agente hace las preguntas correctas para entender si el prospecto es ideal para tu
+                            negocio, y agenda directamente una reunión en tu calendario con confirmación automática.</p>
+                        <ul class="step-list">
+                            <li>Preguntas de calificación personalizadas</li>
+                            <li>Acceso directo a tu Google Calendar</li>
+                            <li>Confirmación por email y WhatsApp</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="step reveal" data-delay="300">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <div class="step-icon-wrap">
+                            <div class="step-icon">🚀</div>
+                            <div class="step-icon-ring"></div>
+                        </div>
+                        <h3>Seguimiento y cierre</h3>
+                        <p>Si no compran en el primer contacto, el sistema sigue nutriendo al prospecto con mensajes
+                            estratégicos hasta convertirlo en cliente. Cero prospectos olvidados.</p>
+                        <ul class="step-list">
+                            <li>Secuencias automáticas de seguimiento</li>
+                            <li>Reactivación de leads fríos</li>
+                            <li>Reportes de conversión en tiempo real</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RESULTADOS ===== -->
+    <section class="section resultados" id="resultados">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Resultados</span>
+                <h2 class="section-title">Números que<br /><span class="gradient-text">cambian negocios.</span></h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card reveal" data-delay="0">
+                    <div class="stat-value" data-target="40" data-prefix="+" data-suffix="%">0</div>
+                    <div class="stat-label">más reuniones agendadas</div>
+                    <div class="stat-desc">Más oportunidades reales en tu calendario cada semana</div>
+                </div>
+                <div class="stat-card reveal" data-delay="100">
+                    <div class="stat-value" data-target="70" data-prefix="-" data-suffix="%">0</div>
+                    <div class="stat-label">menos carga operativa</div>
+                    <div class="stat-desc">Tu equipo se enfoca en lo que importa, no en tareas manuales</div>
+                </div>
+                <div class="stat-card reveal" data-delay="200">
+                    <div class="stat-value" data-target="24" data-prefix="" data-suffix="/7">0</div>
+                    <div class="stat-label">disponibilidad total</div>
+                    <div class="stat-desc">Tus agentes trabajan de madrugada, fines de semana y festivos</div>
+                </div>
+                <div class="stat-card reveal" data-delay="300">
+                    <div class="stat-value" data-target="0" data-prefix="" data-suffix="">0</div>
+                    <div class="stat-label">clientes olvidados</div>
+                    <div class="stat-desc">Cada prospecto recibe seguimiento hasta el cierre o descarte</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PARA QUIÉN ES ===== -->
+    <section class="section para-quien" id="para-quien">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Para Quién Es</span>
+                <h2 class="section-title">Hecho para negocios<br /><span class="gradient-text">que quieren
+                        escalar.</span></h2>
+                <p class="section-subtitle">Independientemente de tu industria, si tienes clientes que contactar, tienes
+                    un proceso que automatizar.</p>
+            </div>
+
+            <div class="industrias-scroll-wrapper">
+                <div class="industrias-track" id="industriasTrack">
+                    <div class="industria-card">
+                        <div class="industria-icon">🏥</div>
+                        <h3>Clínicas</h3>
+                        <p>Agenda citas, envía recordatorios y reduce ausencias automáticamente.</p>
+                    </div>
+                    <div class="industria-card">
+                        <div class="industria-icon">🏢</div>
+                        <h3>Inmobiliarias</h3>
+                        <p>Califica compradores, agenda visitas y hace seguimiento post-visita.</p>
+                    </div>
+                    <div class="industria-card">
+                        <div class="industria-icon">⚖️</div>
+                        <h3>Abogados</h3>
+                        <p>Primera consulta automatizada, captura de caso y agenda de reunión.</p>
+                    </div>
+                    <div class="industria-card">
+                        <div class="industria-icon">🎯</div>
+                        <h3>Coaches</h3>
+                        <p>Convierte seguidores en clientes con secuencias de conversación IA.</p>
+                    </div>
+                    <div class="industria-card">
+                        <div class="industria-icon">🛒</div>
+                        <h3>E-commerce</h3>
+                        <p>Soporte 24/7, recuperación de carritos y upselling automatizado.</p>
+                    </div>
+                    <div class="industria-card">
+                        <div class="industria-icon">🔧</div>
+                        <h3>Servicios</h3>
+                        <p>Cotizaciones automáticas, agenda de visitas y seguimiento post-servicio.</p>
+                    </div>
+                    <!-- Duplicates for infinite scroll -->
+                    <div class="industria-card">
+                        <div class="industria-icon">🏥</div>
+                        <h3>Clínicas</h3>
+                        <p>Agenda citas, envía recordatorios y reduce ausencias automáticamente.</p>
+                    </div>
+                    <div class="industria-card">
+                        <div class="industria-icon">🏢</div>
+                        <h3>Inmobiliarias</h3>
+                        <p>Califica compradores, agenda visitas y hace seguimiento post-visita.</p>
+                    </div>
+                    <div class="industria-card">
+                        <div class="industria-icon">⚖️</div>
+                        <h3>Abogados</h3>
+                        <p>Primera consulta automatizada, captura de caso y agenda de reunión.</p>
+                    </div>
+                    <div class="industria-card">
+                        <div class="industria-icon">🎯</div>
+                        <h3>Coaches</h3>
+                        <p>Convierte seguidores en clientes con secuencias de conversación IA.</p>
+                    </div>
+                    <div class="industria-card">
+                        <div class="industria-icon">🛒</div>
+                        <h3>E-commerce</h3>
+                        <p>Soporte 24/7, recuperación de carritos y upselling automatizado.</p>
+                    </div>
+                    <div class="industria-card">
+                        <div class="industria-icon">🔧</div>
+                        <h3>Servicios</h3>
+                        <p>Cotizaciones automáticas, agenda de visitas y seguimiento post-servicio.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DEMO ===== -->
+    <section class="section demo" id="demo">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Demo Interactiva</span>
+                <h2 class="section-title">Así trabaja tu<br /><span class="gradient-text">agente en tiempo real.</span>
+                </h2>
+                <p class="section-subtitle">Mirá cómo el sistema convierte una consulta en una reunión agendada, sin
+                    intervención humana.</p>
+            </div>
+
+            <div class="demo-wrapper reveal">
+                <div class="demo-phone">
+                    <div class="phone-header">
+                        <div class="phone-status"></div>
+                        <div class="phone-app">
+                            <div class="wa-icon">💬</div>
+                            <div>
+                                <div class="wa-name">Nova Auralis</div>
+                                <div class="wa-status">en línea</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="phone-messages" id="phoneMessages">
+                        <!-- Messages will be injected by JS -->
+                    </div>
+                    <div class="phone-input-bar">
+                        <div class="phone-input">Escribe un mensaje...</div>
+                        <div class="phone-send">➤</div>
+                    </div>
+                </div>
+
+                <div class="demo-email" id="demoEmail">
+                    <div class="email-header">
+                        <div class="email-title">📧 Confirmación de Reunión</div>
+                        <div class="email-subtitle">Enviada automáticamente</div>
+                    </div>
+                    <div class="email-body">
+                        <div class="email-greeting">Hola, <strong>Carlos García</strong> 👋</div>
+                        <div class="email-text">Tu reunión estratégica ha sido confirmada:</div>
+                        <div class="email-detail">
+                            <div class="email-detail-row"><span>📅</span><span>Martes, 5 de Marzo · 10:00 AM</span>
+                            </div>
+                            <div class="email-detail-row"><span>🔗</span><span>Google Meet (link adjunto)</span></div>
+                            <div class="email-detail-row"><span>👤</span><span>Con: Equipo Nova Auralis</span></div>
+                        </div>
+                        <div class="email-cta-mini">Agregar al Calendario →</div>
+                        <div class="email-footer">Vemos el potencial de tu negocio. Prepárate para una conversación que
+                            lo cambiará todo.</div>
+                    </div>
+                    <div class="email-badge">✓ Enviado automáticamente por el Agente IA</div>
+                </div>
+            </div>
+
+            <div class="demo-play-btn reveal">
+                <button class="btn btn-secondary" id="playDemo">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5 3 19 12 5 21 5 3" />
+                    </svg>
+                    Reproducir demo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PLANES ===== -->
+    <section class="section planes" id="planes">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Modelo de Trabajo</span>
+                <h2 class="section-title">Una inversión.<br /><span class="gradient-text">Resultados continuos.</span>
+                </h2>
+                <p class="section-subtitle">No vendemos software. Construimos, personalizamos y optimizamos tu sistema
+                    de automatización.</p>
+            </div>
+            <div class="planes-grid">
+                <div class="plan-card reveal" data-delay="0">
+                    <div class="plan-num">01</div>
+                    <div class="plan-icon">🛠️</div>
+                    <h3>Implementación</h3>
+                    <p>Diseñamos y construimos tu sistema de agentes IA desde cero, adaptado a tu proceso comercial
+                        actual.</p>
+                    <ul class="plan-list">
+                        <li>Análisis de tu proceso actual</li>
+                        <li>Diseño del flujo de conversación</li>
+                        <li>Integración con tus canales</li>
+                        <li>Pruebas y ajustes</li>
+                    </ul>
+                </div>
+                <div class="plan-card plan-card-featured reveal" data-delay="150">
+                    <div class="plan-featured-badge">Más Popular</div>
+                    <div class="plan-num">02</div>
+                    <div class="plan-icon">✨</div>
+                    <h3>Personalización</h3>
+                    <p>Entrenamos el agente con la voz de tu marca, tus productos, tus objeciones y tus cierres de
+                        venta.</p>
+                    <ul class="plan-list">
+                        <li>Tono de voz de tu marca</li>
+                        <li>Base de conocimiento custom</li>
+                        <li>Manejo de objeciones</li>
+                        <li>Scripts de venta optimizados</li>
+                    </ul>
+                </div>
+                <div class="plan-card reveal" data-delay="300">
+                    <div class="plan-num">03</div>
+                    <div class="plan-icon">📈</div>
+                    <h3>Optimización Continua</h3>
+                    <p>Monitoreamos el desempeño, ajustamos conversaciones y mejoramos la tasa de conversión mes a mes.
+                    </p>
+                    <ul class="plan-list">
+                        <li>Reportes mensuales</li>
+                        <li>A/B testing de conversaciones</li>
+                        <li>Nuevas integraciones</li>
+                        <li>Soporte prioritario</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="planes-cta reveal">
+                <a href="#cta-final" class="btn btn-primary btn-glow btn-large">
+                    <span>Agenda una reunión estratégica</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+                <p class="planes-cta-note">Sin compromisos. 30 minutos. Resultados claros.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== AUTORIDAD ===== -->
+    <section class="section autoridad" id="autoridad">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Por Qué Nosotros</span>
+                <h2 class="section-title">Tecnología de punta.<br /><span class="gradient-text">Resultados
+                        comprobados.</span></h2>
+            </div>
+            <div class="autoridad-grid">
+                <div class="autoridad-card reveal" data-delay="0">
+                    <div class="au-icon">🧠</div>
+                    <h3>IA de última generación</h3>
+                    <p>Utilizamos los modelos de lenguaje más avanzados del mercado, entrenados específicamente para
+                        ventas y atención al cliente.</p>
+                </div>
+                <div class="autoridad-card reveal" data-delay="100">
+                    <div class="au-icon">🔗</div>
+                    <h3>Integraciones nativas</h3>
+                    <p>Conectamos con Google Workspace, WhatsApp Business API, los principales CRMs y cualquier
+                        herramienta que ya uses.</p>
+                    <div class="integrations-logos">
+                        <span class="int-logo">Google</span>
+                        <span class="int-logo">WhatsApp</span>
+                        <span class="int-logo">HubSpot</span>
+                        <span class="int-logo">Zapier</span>
+                    </div>
+                </div>
+                <div class="autoridad-card reveal" data-delay="200">
+                    <div class="au-icon">⚡</div>
+                    <h3>Velocidad de respuesta</h3>
+                    <p>Tus agentes responden en menos de 30 segundos, las 24 horas del día, los 365 días del año. Sin
+                        excepciones.</p>
+                </div>
+                <div class="autoridad-card reveal" data-delay="300">
+                    <div class="au-icon">🔒</div>
+                    <h3>Seguridad y privacidad</h3>
+                    <p>Datos encriptados en tránsito y en reposo. Cumplimiento con normativas de privacidad. Tus datos
+                        son tuyos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA FINAL ===== -->
+    <section class="section cta-final" id="cta-final">
+        <div class="cta-bg-orb cta-orb-1"></div>
+        <div class="cta-bg-orb cta-orb-2"></div>
+        <div class="container">
+            <div class="cta-content reveal">
+                <div class="cta-badge">
+                    <span class="badge-dot badge-dot-red"></span>
+                    <span>Tu competencia ya está automatizando</span>
+                </div>
+                <h2 class="cta-title">Tu competencia ya está<br />automatizando.<br /><span class="gradient-text">¿Tú
+                        qué esperas?</span></h2>
+                <p class="cta-subtitle">Cada día sin automatización es un día perdido. Agenda una reunión estratégica
+                    gratuita y descubre exactamente qué sistema necesita tu negocio.</p>
+
+                <!-- Google Calendar Appointment Scheduling Embed -->
+                <div class="calendar-embed" id="calendarEmbed">
+                    <div class="gcal-wrapper">
+                        <div class="gcal-header">
+                            <span>📅</span>
+                            <div>
+                                <div class="gcal-title">Agenda tu reunión estratégica</div>
+                                <div class="gcal-sub">Elige el horario que mejor te acomode</div>
+                            </div>
+                        </div>
+                        <!-- 
+              INSTRUCCIONES: Para activar tu Google Calendar:
+              1. Abre Google Calendar → clic en tu calendario → "Citas"
+              2. Crea una nueva página de citas
+              3. Haz clic en "Compartir" y copia el link de embed
+              4. Pega el iframe aquí debajo reemplazando el div .gcal-placeholder
+            -->
+                        <div class="gcal-placeholder">
+                            <iframe
+                                src="https://calendar.google.com/calendar/appointments/schedules/REEMPLAZA_CON_TU_ID_DE_CITAS?gv=true"
+                                style="border: 0; width: 100%; height: 500px;" frameborder="0" id="googleCalendarFrame"
+                                title="Agenda una reunión con Nova Auralis"></iframe>
+                            <div class="gcal-fallback" id="gcalFallback">
+                                <div class="cal-icon">📅</div>
+                                <p><strong>Agenda tu reunión estratégica gratis</strong></p>
+                                <p class="cal-note">Reemplaza el src del iframe con tu link de Google Calendar
+                                    Appointments</p>
+                                <a href="https://wa.me/56990632995?text=Hola!%20quiero%20agendar%20una%20reunión%20estratégica%20con%20Nova%20Auralis"
+                                    target="_blank" class="btn btn-secondary"
+                                    style="margin-top:16px; display:inline-flex;">
+                                    💬 Agendar por WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-actions">
+                    <a href="https://wa.me/56990632995?text=Hola!%20quiero%20saber%20más%20sobre%20la%20automatización%20para%20mi%20negocio"
+                        target="_blank" id="whatsappBtn" class="btn btn-primary btn-glow btn-xl">
+                        <span>Quiero mi sistema inteligente</span>
+                        <span class="btn-glow-ring"></span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                    <p class="cta-sub-note">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                        Sin costo. Sin compromiso. Resultado garantizado en 30 minutos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo">
+                        <span class="logo-icon">⬡</span>
+                        <span>Nova <span class="accent">Auralis</span></span>
+                    </a>
+                    <p>Automatización inteligente para empresas que quieren crecer sin límites.</p>
+                    <a href="https://wa.me/56990632995?text=Hola!%20quiero%20saber%20más%20sobre%20la%20automatización%20para%20mi%20negocio"
+                        target="_blank" class="footer-wa">
+                        <span>💬</span> Escríbenos por WhatsApp
+                    </a>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Soluciones</h4>
+                        <a href="#solucion">Agente Comercial</a>
+                        <a href="#solucion">Secretaria IA</a>
+                        <a href="#solucion">Seguimiento Auto</a>
+                        <a href="#solucion">Agenda Inteligente</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Industrias</h4>
+                        <a href="#para-quien">Clínicas</a>
+                        <a href="#para-quien">Inmobiliarias</a>
+                        <a href="#para-quien">Coaches</a>
+                        <a href="#para-quien">E-commerce</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Empresa</h4>
+                        <a href="#autoridad">Nosotros</a>
+                        <a href="#planes">Cómo trabajamos</a>
+                        <a href="#cta-final">Contacto</a>
+                        <a href="#">Política de privacidad</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Nova Auralis. Todos los derechos reservados.</p>
+                <p>Automatización · Inteligencia Artificial · Ventas</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+
+    <!-- n8n Chat Agent IA -->
+    <script type="module">
+        import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+        createChat({
+            webhookUrl: 'http://localhost:5678/webhook/8971c97e-e487-43a6-ba64-3fc86e7f6209/chat',
+            initialMessages: [
+                '¡Hola! 👋 Soy el agente IA de Nova Auralis.',
+                '¿Te gustaría automatizar tu negocio? Cuéntame sobre tu empresa y te explico cómo podemos ayudarte.'
+            ],
+            i18n: {
+                en: {
+                    title: 'Agente Nova Auralis',
+                    subtitle: 'Tu asistente de automatización IA · 24/7',
+                    footer: '',
+                    getStarted: 'Comenzar conversación',
+                    inputPlaceholder: 'Escribe tu consulta aquí...',
+                    closeButtonTooltip: 'Cerrar chat'
+                }
+            },
+            defaultLanguage: 'en',
+            showWelcomeScreen: false,
+        });
+    </script>
+</body>
+
+</html>
