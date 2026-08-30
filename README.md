@@ -1,7 +1,7 @@
 # NovaAuralis
 Sitio de venta de automatizaciones de proceso para empresas con integracion de inteligencia artificial en procesos de interes.
 
-https://b0rky.github.io/NovaAuralis/
+[https://b0rky.github.io/NovaAuralis/](https://b0rky.github.io/NovaAuralisAutomatizaTuTienda/)
 
 <img width="1911" height="866" alt="image" src="https://github.com/user-attachments/assets/b79d5d7b-7395-45e8-9bcf-d65849ce0d43" />
 
